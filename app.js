@@ -66,10 +66,14 @@ const typeColor = (type) => (DATA.legend ?? []).find((l) => l.types.includes(typ
 function stepHtml(s) {
   const branches = (s.branches ?? []).map((b) =>
     `<li><b>${esc(b.if)}</b> → ${esc(b.then)}</li>`).join("");
+  // certs: 여러 자격증을 한 칸에 묶은 경우 — 종목별 링크를 칸 안에 표시
+  const links = (s.certs ?? []).filter(certById).map((id) =>
+    `<a class="step-link" href="#/certificate/${esc(id)}">${esc(certById(id).name)}</a>`).join("");
   const body = `<span class="step-type">${esc(s.type)}</span><span class="step-text">${esc(s.text)}</span>${
-    s.when ? `<small>${esc(s.when)}</small>` : ""}${branches ? `<ul class="branches">${branches}</ul>` : ""}`;
+    s.when ? `<small>${esc(s.when)}</small>` : ""}${links ? `<span class="step-links">${links}</span>` : ""}${
+    branches ? `<ul class="branches">${branches}</ul>` : ""}`;
   const cls = `step c-${esc(typeColor(s.type))}${s.optional ? " optional" : ""}`;
-  return s.cert && certById(s.cert)
+  return !links && s.cert && certById(s.cert)
     ? `<a class="${cls}" href="#/certificate/${esc(s.cert)}">${body}</a>`
     : `<div class="${cls}">${body}</div>`;
 }

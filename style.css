@@ -210,6 +210,16 @@ a.step:hover { border-color: var(--c); }
   color: var(--c);
 }
 .step small { display: block; color: var(--muted); }
+.step-links { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.step-link {
+  font-size: 12px;
+  padding: 1px 8px;
+  border: 1px solid var(--c);
+  border-radius: 999px;
+  color: var(--c);
+  text-decoration: none;
+}
+.step-link:hover { background: var(--c-soft); }
 
 /* 선택·보충 과정 */
 .step.optional { border-style: dashed; border-left-style: dashed; background: transparent; font-size: 13px; }
